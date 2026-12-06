@@ -1,72 +1,38 @@
-# ApexPlanet Data Analytics – Data Immersion & Wrangling
+# ApexPlanet Data Analytics — Task 2
 
-## Project Overview
+## Exploratory Data Analysis (EDA) & Business Intelligence
 
-This project was completed as part of the ApexPlanet Data Analytics Internship. The objective was to understand, assess, clean, and prepare a raw sales dataset for further analysis.
+This project notebook covers:
+1. Descriptive statistics and univariate analysis
+2. SQL for seven business questions
+3. Multivariate analysis and correlation
+4. KPI data export for a static dashboard mock-up
 
-The project focuses on data quality, data cleaning, and transformation using Python and Pandas.
+## Dataset setup
+The original dataset was not included in this project bundle. Add the internship dataset to:
 
-## Dataset Information
+`data/raw/ApexPlanet_DataAnalytics_Dataset.xlsx`
 
-The dataset contains sales transaction records with information about orders, customers, products, quantities, prices, and sales.
+The notebook also supports a CSV file in `data/raw/`. If your file has a different name, update `DATA_PATH` in the first setup cell.
 
-- **Number of records:** 1,000
-- **Original columns:** 12
-- **Data type:** Structured sales data
+Expected columns (from the existing data-cleaning work):
+`Order_ID, Order_Date, Customer_ID, Customer_Name, Age, Gender, City, Product, Category, Quantity, Unit_Price, Total_Sales`
 
-## Tools and Technologies
+## Run
+Install dependencies:
 
-- Python
-- Pandas
-- NumPy
-- Google Colab
-- Microsoft Excel
+```bash
+pip install -r requirements.txt
+```
 
-## Project Workflow
+Open `notebooks/Task_2_EDA_Business_Intelligence.ipynb` in Jupyter or Google Colab and run all cells in order. If running from Colab, upload the dataset and update `DATA_PATH` to its location.
 
-### 1. Data Access and Familiarization
-- Loaded the dataset using Pandas.
-- Examined the structure, column names, and data types.
-- Created a data dictionary describing the variables and their business relevance.
+## Outputs
+- `apexplanet_eda.sqlite` — SQLite database with orders, customers and products tables
+- `visualizations/` — histograms, bar charts, scatter plots and correlation heatmap
+- `dashboard/dashboard_kpi_data.xlsx` — KPI and chart data for dashboard creation
+- `reports/automated_insights.txt` — dataset-driven summary
+- `sql/business_questions.sql` — seven business queries
 
-### 2. Data Quality Assessment
-- Checked for missing values.
-- Identified duplicate records.
-- Examined repeated order IDs.
-- Reviewed inconsistent formatting.
-- Checked numerical values and potential outliers.
-
-### 3. Data Cleaning and Transformation
-- Handled missing values in the Age and City columns.
-- Standardized text fields by removing extra spaces.
-- Converted the Order_Date column to a datetime format.
-- Flagged repeated order IDs for review.
-- Identified potential sales outliers using the IQR method.
-- Created additional date-based features such as order year and month.
-
-### 4. Validation
-- Checked the cleaned dataset for remaining missing values.
-- Verified sales calculations using Quantity and Unit_Price.
-- Reviewed the transformed dataset for consistency.
-
-## Project Files
-
-| File | Description |
-|---|---|
-| `apexplanet_data_cleaning.py` | Python script for data cleaning and transformation |
-| `ApexPlanet_Cleaned_Dataset.csv` | Cleaned and transformed dataset |
-| `ApexPlanet_Data_Dictionary.csv` | Data dictionary |
-| `ApexPlanet_DataAnalytics_Dataset.xlsx` | Original dataset |
-
-## Key Data Quality Decisions
-
-- Missing Age values were handled using the median.
-- Missing City values were labelled as `Unknown`.
-- Repeated order IDs were not automatically deleted because they may represent multiple transaction records.
-- Potential sales outliers were flagged rather than removed to preserve potentially meaningful business information.
-
-## Outcome
-
-The project produced a cleaned and structured dataset suitable for further exploratory data analysis and business insights.
-
-This project demonstrates foundational skills in data profiling, data quality assessment, cleaning, transformation, and documentation.
+## Important note
+The notebook intentionally does not contain fabricated analysis results. Actual results are produced only after the real dataset is supplied and the notebook is executed.
